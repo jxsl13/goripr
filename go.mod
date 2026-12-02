@@ -1,4 +1,4 @@
-module github.com/jxsl13/goripr/v2
+module github.com/jxsl13/goripr/v3
 
 go 1.26.10
 
