@@ -1,6 +1,6 @@
 # Go Redis IP Ranges (goripr)
 
-[![Test](https://github.com/jxsl13/goripr/actions/workflows/test.yaml/badge.svg)](https://github.com/jxsl13/goripr/actions) [![Go Report Card](https://goreportcard.com/badge/github.com/jxsl13/goripr)](https://goreportcard.com/report/github.com/jxsl13/goripr) [![GoDoc](https://godoc.org/github.com/jxsl13/goripr?status.svg)](https://godoc.org/github.com/jxsl13/goripr) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![codecov](https://codecov.io/gh/jxsl13/goripr/branch/master/graph/badge.svg)](https://codecov.io/gh/jxsl13/goripr) [![Sourcegraph](https://sourcegraph.com/github.com/jxsl13/goripr/-/badge.svg)](https://sourcegraph.com/github.com/jxsl13/goripr?badge) [![deepsource](https://static.deepsource.io/deepsource-badge-light.svg)](https://deepsource.io/gh/jxsl13/goripr/)
+[![Test](https://github.com/jxsl13/goripr/actions/workflows/test.yaml/badge.svg)](https://github.com/jxsl13/goripr/actions) [![Go Report Card](https://goreportcard.com/badge/github.com/jxsl13/goripr)](https://goreportcard.com/report/github.com/jxsl13/goripr) [![Go Reference](https://pkg.go.dev/badge/github.com/jxsl13/goripr/v3.svg)](https://pkg.go.dev/github.com/jxsl13/goripr/v3) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT) [![codecov](https://codecov.io/gh/jxsl13/goripr/branch/master/graph/badge.svg)](https://codecov.io/gh/jxsl13/goripr) [![Sourcegraph](https://sourcegraph.com/github.com/jxsl13/goripr/-/badge.svg)](https://sourcegraph.com/github.com/jxsl13/goripr?badge) [![deepsource](https://static.deepsource.io/deepsource-badge-light.svg)](https://deepsource.io/gh/jxsl13/goripr/)
 
 
 **goripr** is an eficient way to store IP ranges in a redis database and mapping those ranges to specific strings.
@@ -41,6 +41,16 @@ The current RAM that is being used is about 30MB, which is acceptable.
 84.141.32.1/24
 ```
 
+## Installing and migrating
+
+Go 1.26.10 or newer is required. Once v3 is tagged, install it with:
+
+```sh
+go get github.com/jxsl13/goripr/v3@v3.0.0
+```
+
+Existing users can stay on v2. To upgrade, change imports from `github.com/jxsl13/goripr/v2` to `github.com/jxsl13/goripr/v3`.
+
 ## Example
 
 ```Go
@@ -55,7 +65,7 @@ import (
 	"os"
 	"regexp"
 
-	"github.com/jxsl13/goripr/v2"
+	"github.com/jxsl13/goripr/v3"
 )
 
 var (
