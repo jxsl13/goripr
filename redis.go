@@ -667,7 +667,7 @@ func (c *Client) Find(ctx context.Context, ip string) (reason string, err error)
 		if belowNearest.EqualReason(aboveNearest) {
 			return belowNearest.Reason, nil
 		}
-		panic(fmt.Sprintf("reasons inconsistent: %s != %s", belowNearest.Reason, aboveNearest.Reason))
+		return "", ErrDatabaseInconsistent
 	}
 
 	return "", ErrIPNotFound
@@ -759,7 +759,7 @@ func (c *Client) UpdateReasonOf(ctx context.Context, ip string, fn UpdateFunc) (
 				aboveNearest.Reason = fn(aboveNearest.Reason)
 				aboveNearest.Update(ctx, tx)
 			} else {
-				panic(fmt.Sprintf("database inconsistent: found two lower bounds: %s, %s", found.IP, aboveNearest.IP))
+				return ErrDatabaseInconsistent
 			}
 		} else {
 			// upperbound
@@ -772,7 +772,7 @@ func (c *Client) UpdateReasonOf(ctx context.Context, ip string, fn UpdateFunc) (
 				// upper bound
 				found.Insert(ctx, tx)
 			} else {
-				panic(fmt.Sprintf("database inconsistent: found two upper bounds: %s, %s", found.IP, aboveNearest.IP))
+				return ErrDatabaseInconsistent
 			}
 		}
 
@@ -794,7 +794,7 @@ func (c *Client) UpdateReasonOf(ctx context.Context, ip string, fn UpdateFunc) (
 			_, err = tx.Exec(ctx)
 			return err
 		}
-		panic(fmt.Sprintf("database reasons inconsistent: %s != %s", belowNearest.Reason, aboveNearest.Reason))
+		return ErrDatabaseInconsistent
 	}
 
 	return ErrIPNotFound
